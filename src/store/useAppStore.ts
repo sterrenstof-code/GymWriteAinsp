@@ -38,6 +38,8 @@ export function useAppStore(today: Day) {
   const [saveFailed, setSaveFailed] = useState(false);
   const viewRef = useRef(view);
   viewRef.current = view;
+  // Which week the Gym screen shows; kept across reloads until the user moves.
+  const gymWeekOffset = useRef(0);
 
   const saver = useMemo(() => new Saver((error) => {
     if (error) console.error("Save failed", error);
@@ -47,7 +49,7 @@ export function useAppStore(today: Day) {
   const patch = useCallback((change: (v: AppView) => AppView) => setView((v) => (v ? change(v) : v)), []);
 
   const refresh = useCallback(async (day: Day) => {
-    const fresh = await saver.run(async () => (await getRepository()).loadApp(day, { withDemo: WITH_DEMO, documentId: viewRef.current?.writing.document?.id }));
+    const fresh = await saver.run(async () => (await getRepository()).loadApp(day, { withDemo: WITH_DEMO, documentId: viewRef.current?.writing.document?.id, gymWeekOffset: gymWeekOffset.current }));
     setView((current) => (current && toDay(current.today) === day ? mergeDerived(current, fresh) : fresh));
   }, [saver]);
 
@@ -144,6 +146,11 @@ export function useAppStore(today: Day) {
         patch((v) => ({ ...v, writing: { ...v.writing, copywork: { ...copywork, typed } } }));
         writeSoon(`copywork-${copywork.id}`, (r) => r.saveCopywork(today, copywork.id, typed));
       },
+      showGymWeek: (offset: number) => {
+        gymWeekOffset.current = offset;
+        return refresh(today).catch(fail);
+      },
+      planGymDay: (date: Date, workoutId: number | null) => write((r) => r.planDay(today, toDay(date), workoutId)),
       setBoardReady: (ready: boolean) => {
         const { board } = viewRef.current!;
         return board ? write((r) => r.setBoardReady(board.id, ready ? today : null)) : Promise.resolve();

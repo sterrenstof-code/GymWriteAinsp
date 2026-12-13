@@ -42,7 +42,9 @@ describe("first launch", () => {
     const view = await repo.loadApp(TODAY, { withDemo: false });
     expect(view.profile).toMatchObject({ xp: 0, level: 1, streakDays: 0 });
     expect(view.writing.document).toBeNull();
-    expect(view.gym.session?.name).toBe("Sessie A");
+    // Sunday is a rest day in the template; the first alternate day starts with Sessie A.
+    expect(view.gym.session).toBeNull();
+    expect((await repo.loadApp(addDays(TODAY, 1), { withDemo: false })).gym.session?.name).toBe("Sessie A");
   });
 
   it("starts over after an interrupted seed", async () => {
@@ -68,15 +70,59 @@ describe("gym", () => {
     expect((await repo.loadApp(TODAY)).profile.xp).toBe(2480);
   });
 
-  it("plans the next days from the weekly schedule", async () => {
+  it("plans the next days so the same workout never comes twice in a row", async () => {
     await repo.loadApp(TODAY);
     const monday = await repo.loadApp(addDays(TODAY, 1));
-    expect(monday.gym.session?.name).toBe("Sessie A");
-    expect(monday.gym.week.map((d) => d.status)).toEqual(["now", "rest", "planned", "rest", "planned", "rest", "planned"]);
+    // Sunday was Sessie A, so Monday is B, then A, sprint, B.
+    expect(monday.gym.session?.name).toBe("Sessie B");
+    expect(monday.gym.week.map((d) => [d.status, d.short])).toEqual([
+      ["now", "Sessie B"], ["rest", "Rust"], ["planned", "Sessie A"], ["rest", "Rust"], ["planned", "Sprint"], ["planned", "Sessie B"], ["rest", "Rust"],
+    ]);
     const tuesday = await repo.loadApp(addDays(TODAY, 2));
     expect(tuesday.gym.session).toBeNull();
     expect(tuesday.gym.week[0].status).toBe("open");
     expect(tuesday.home.blocks.map((b) => b.id)).not.toContain("gym");
+    const later = await repo.loadApp(addDays(TODAY, 2), { gymWeekOffset: 1 });
+    expect(later.gym.week.filter((d) => d.status === "planned").map((d) => d.short)).toEqual(["Sessie A", "Sessie B", "Sprint", "Sessie A"]);
+  });
+
+  it("lets the user plan coming days and today until it is started", async () => {
+    const view = await repo.loadApp(TODAY, { gymWeekOffset: 1 });
+    const [a, b, sprint] = view.gym.workouts;
+    const wednesday = addDays(TODAY, 3);
+    expect(await repo.planDay(TODAY, wednesday, b.id)).toBe(true);
+    let next = (await repo.loadApp(TODAY, { gymWeekOffset: 1 })).gym.week;
+    // Wednesday is now B, so Saturday switches to A to keep the turns.
+    expect(next.map((d) => d.short)).toEqual(["Sessie B", "Rust", "Sessie B", "Rust", "Sprint", "Sessie A", "Rust"]);
+    await repo.planDay(TODAY, addDays(TODAY, 1), null);
+    await repo.planDay(TODAY, addDays(TODAY, 2), sprint.id);
+    next = (await repo.loadApp(TODAY, { gymWeekOffset: 1 })).gym.week;
+    expect(next.slice(0, 2).map((d) => d.short)).toEqual(["Rust", "Sprint"]);
+    expect(next.every((d) => d.editable)).toBe(true);
+
+    // Today already has logged sets, so it stays.
+    expect(view.gym.week).toHaveLength(7);
+    expect(await repo.planDay(TODAY, TODAY, b.id)).toBe(false);
+    expect(await repo.planDay(TODAY, addDays(TODAY, -1), a.id)).toBe(false);
+    const thisWeek = await repo.loadApp(TODAY);
+    expect(thisWeek.gym.week[6]).toMatchObject({ short: "Sessie A", editable: false });
+    expect(thisWeek.gym.week[5].editable).toBe(false);
+  });
+
+  it("replaces today's session while nothing is logged", async () => {
+    const tomorrow = addDays(TODAY, 1);
+    await repo.loadApp(TODAY);
+    const before = await repo.loadApp(tomorrow);
+    const sprint = before.gym.workouts.find((w) => w.short === "Sprint")!;
+    expect(before.gym.week[0].editable).toBe(true);
+    expect(await repo.planDay(tomorrow, tomorrow, sprint.id)).toBe(true);
+    const after = await repo.loadApp(tomorrow);
+    expect(after.gym.session?.name).toBe("Sprintdag");
+    expect(allSets(after)).toHaveLength(12);
+    await repo.planDay(tomorrow, tomorrow, null);
+    const rest = await repo.loadApp(tomorrow);
+    expect(rest.gym.session).toBeNull();
+    expect(rest.gym.week[0]).toMatchObject({ status: "rest", editable: true });
   });
 });
 

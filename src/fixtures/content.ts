@@ -10,7 +10,7 @@ type Exercise = { name: string; instruction: string; level: number; maxLevel: nu
 type ExerciseKey = "wrists" | "scapula" | "band" | "rows" | "pushups" | "negatives" | "dips" | "sprints";
 type GroupKey = "rehab" | "strength" | "sprint";
 type Workout = { name: string; shortName: string; summary: string; exercises: { group: GroupKey; exercise: ExerciseKey; sets: number; target: number }[] };
-type WorkoutKey = "a" | "b" | "sprint";
+export type WorkoutKey = "a" | "b" | "sprint";
 
 const groups: Record<GroupKey, { label: string; subtitle: string }> = {
   rehab: { label: "Rehab · eerst", subtitle: "10 min · schouders en polsen" },
@@ -60,8 +60,10 @@ export const content = {
   groups,
   exercises,
   workouts,
-  /** 1 = Monday ... 7 = Sunday. */
-  schedule: { 1: "a", 3: "b", 5: "sprint", 7: "a" } as Record<number, WorkoutKey>,
+  /** Workouts that take turns, in this order, on the "alternate" days of the schedule. */
+  alternating: ["a", "b"] as WorkoutKey[],
+  /** 1 = Monday ... 7 = Sunday. "alternate" picks the alternating workout that is next in line; missing days are rest days. */
+  schedule: { 1: "alternate", 3: "alternate", 5: "sprint", 6: "alternate" } as Record<number, WorkoutKey | "alternate">,
   plan: [
     { kind: "gym", name: "Gym", start: 570, end: 630, intensity: 1 },
     { kind: "writing", name: "Schrijven", start: 660, end: 720, intensity: 0.62 },
@@ -103,8 +105,8 @@ const boardBlocks: Block[] = [
  */
 export const demo = {
   finishedSessions: ([
-    [-2, "sprint"], [-4, "b"], [-6, "a"], [-7, "a"], [-9, "sprint"], [-10, "b"], [-12, "a"],
-    [-14, "a"], [-16, "sprint"], [-18, "b"], [-20, "a"], [-21, "a"], [-23, "sprint"], [-25, "b"],
+    [-2, "sprint"], [-4, "b"], [-6, "a"], [-7, "b"], [-9, "sprint"], [-10, "a"], [-12, "b"],
+    [-14, "a"], [-16, "sprint"], [-18, "b"], [-20, "a"], [-21, "b"], [-23, "sprint"], [-25, "a"],
   ] as [number, WorkoutKey][]).map(([day, workout]) => ({ day, workout })),
   today: { workout: "a" as WorkoutKey, logged: { wrists: ["10", "10"], scapula: ["10", "10"], band: ["15", "15"], rows: ["8", "8", "7", "8"] } as Partial<Record<ExerciseKey, string[]>> },
   /** Words on day -12 up to day -1, then words written today outside the open document. */

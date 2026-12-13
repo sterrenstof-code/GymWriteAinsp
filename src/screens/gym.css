@@ -44,3 +44,6 @@
 .gym-foot__speaker { flex: 1; height: 36px; margin-left: 16px; }
 .gym-ex__gif img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .gym-rest { flex: none; padding: 22px; }
+.gym-plan { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 20px; }
+.gym-plan__choose, .gym-plan__weeks { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.gym-plan__choose > .mono:first-child { min-width: 130px; }

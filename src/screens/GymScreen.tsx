@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dial } from "../components/Dial";
 import { Grain } from "../components/Grain";
 import { Glyph, Key, RoundKey } from "../components/Keys";
-import { Led, LedLabel, PartDots } from "../components/Signals";
+import { Led as LedSignal, LedLabel, PartDots } from "../components/Signals";
 import { Tile } from "../components/Tile";
 import { sessionXp } from "../data/profile";
-import { dayMonth, isoWeek, weekday } from "../lib/format";
+import { dayMonth, isoWeek, weekday, weekdayLong } from "../lib/format";
 import type { GymDay, GymExercise, GymView, ProfileView } from "../model/views";
 import "./gym.css";
 
@@ -66,22 +66,57 @@ function ExerciseRow({ exercise, order, onValue, onToggle }: { exercise: GymExer
   );
 }
 
-type GymScreenProps = { gym: GymView; profile: ProfileView; onFinish: () => void; onKeepDraft: () => void } & SetHandlers;
+const Led = ({ on }: { on: boolean }) => <span className={`gym-set__led ${on ? "gym-set__led--on" : ""}`} />;
 
-export function GymScreen({ gym, profile, onValue, onToggle, onFinish, onKeepDraft }: GymScreenProps) {
+function PlanTile({ day, gym, order, onPlan, onWeek }: { day: GymDay; gym: GymView; order: number } & Pick<GymScreenProps, "onPlan" | "onWeek">) {
+  const reason = day.editable ? null : day.isToday ? "Al begonnen, blijft staan" : "Voorbij";
+  const choices = [...gym.workouts.map((w) => ({ id: w.id as number | null, label: w.short })), { id: null, label: "Rust" }];
+  return (
+    <Tile order={order} className="gym-plan">
+      <div className="gym-plan__choose" role="group" aria-label={`Plan voor ${weekdayLong(day.date)} ${dayMonth(day.date)}`}>
+        <span className="mono">Plan · {weekday(day.date)} {dayMonth(day.date)}</span>
+        {choices.map((c) => (
+          <Key key={c.label} glyph={<Led on={day.workoutId === c.id} />} aria-pressed={day.workoutId === c.id} disabled={!day.editable} onClick={() => onPlan(day.date, c.id)}>{c.label}</Key>
+        ))}
+        {reason && <span className="mono">{reason}</span>}
+      </div>
+      <div className="gym-plan__weeks" role="group" aria-label="Week kiezen">
+        <Key glyph={<Glyph.Back />} onClick={() => onWeek(gym.weekOffset - 1)}>Vorige</Key>
+        {gym.weekOffset !== 0 && <Key glyph={<Glyph.Redo />} onClick={() => onWeek(0)}>Deze week</Key>}
+        <Key glyph={<span style={{ display: "flex", transform: "scaleX(-1)" }}><Glyph.Back /></span>} onClick={() => onWeek(gym.weekOffset + 1)}>Volgende</Key>
+      </div>
+    </Tile>
+  );
+}
+
+type GymScreenProps = {
+  gym: GymView;
+  profile: ProfileView;
+  onFinish: () => void;
+  onKeepDraft: () => void;
+  onPlan: (date: Date, workoutId: number | null) => void;
+  onWeek: (offset: number) => void;
+} & SetHandlers;
+
+export function GymScreen({ gym, profile, onValue, onToggle, onFinish, onKeepDraft, onPlan, onWeek }: GymScreenProps) {
   const todayIndex = gym.week.findIndex((d) => d.isToday);
-  const [selected, setSelected] = useState(todayIndex);
+  const [selection, setSelection] = useState({ offset: gym.weekOffset, index: todayIndex });
+  // A new week opens on today, or on its Monday.
+  const selected = selection.offset === gym.weekOffset ? selection.index : Math.max(0, todayIndex);
+  const setSelected = (index: number) => setSelection({ offset: gym.weekOffset, index });
+  // Opening Gym always starts at this week.
+  useEffect(() => { if (gym.weekOffset !== 0) onWeek(0); }, []);
   const day = gym.week[selected];
   const view = overview(day);
-  const today = gym.week[todayIndex];
   const { session } = gym;
   const finished = session?.finished ?? false;
-  const earned = sessionXp(today.setsDone, today.setsTotal, gym.sessionXp);
+  const todaysSets = gym.groups.flatMap((g) => g.exercises.flatMap((e) => e.sets));
+  const earned = sessionXp(todaysSets.filter((s) => s.done).length, todaysSets.length, gym.sessionXp);
   // Once finished, the profile already contains this session's XP.
   const xpBefore = profile.xp - (finished ? earned : 0);
   const share = (xp: number) => `${profile.nextLevelXp === null ? 100 : Math.min(100, (xp / profile.nextLevelXp) * 100)}%`;
   const xpLabel = profile.nextLevelXp === null ? "Hoogste level bereikt" : `XP naar level ${profile.level + 1}, nog ${Math.max(0, profile.nextLevelXp - xpBefore - earned)} xp`;
-  let order = 2;
+  let order = 3;
 
   return (
     <div className="gym">
@@ -98,7 +133,7 @@ export function GymScreen({ gym, profile, onValue, onToggle, onFinish, onKeepDra
           <div className="gym-week" role="group" aria-label="Dagen van deze week">
             {gym.week.map((d, i) => (
               <button key={d.date.toDateString()} type="button" className="gym-day" aria-pressed={i === selected} aria-label={`${weekday(d.date)} ${dayMonth(d.date)}, ${d.short}`} onClick={() => setSelected(i)}>
-                <span className="gym-day__row"><span className="mono">{weekday(d.date)}</span><Led state={LED[d.status]} blink={d.status === "now"} /></span>
+                <span className="gym-day__row"><span className="mono">{weekday(d.date)}</span><LedSignal state={LED[d.status]} blink={d.status === "now"} /></span>
                 <span className="gym-day__row gym-day__row--base"><span className="big">{d.date.getDate()}</span><span className="mono gym-day__short">{d.short}</span></span>
               </button>
             ))}
@@ -128,6 +163,8 @@ export function GymScreen({ gym, profile, onValue, onToggle, onFinish, onKeepDra
         </Tile>
       </div>
 
+      <PlanTile day={day} gym={gym} order={2} onPlan={onPlan} onWeek={onWeek} />
+
       {gym.groups.map((group) => (
         <div key={group.label} className="gym-group">
           <div className="gym-group__bar">
@@ -142,7 +179,7 @@ export function GymScreen({ gym, profile, onValue, onToggle, onFinish, onKeepDra
       {!session && <Tile order={2} className="gym-rest"><span className="gym-ex__name">Vandaag staat er geen sessie gepland.</span></Tile>}
 
       {session && <Tile order={order} className="gym-foot">
-        <Key glyph={<Glyph.Stop />} disabled={finished || today.setsDone === 0} onClick={onFinish}>{finished ? "Sessie afgerond" : "Sessie afronden"} · +{earned} xp</Key>
+        <Key glyph={<Glyph.Stop />} disabled={finished || !todaysSets.some((s) => s.done)} onClick={onFinish}>{finished ? "Sessie afgerond" : "Sessie afronden"} · +{earned} xp</Key>
         <Key glyph={<Glyph.Redo />} onClick={onKeepDraft}>Bewaar als concept</Key>
         <span className="speaker gym-foot__speaker" aria-hidden="true" />
       </Tile>}
