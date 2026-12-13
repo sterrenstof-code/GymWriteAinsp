@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Gym — Sessie A</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.app{font-family:'Inter Tight',system-ui,sans-serif;color:#111;-webkit-font-smoothing:antialiased}
+.app,.app *{box-sizing:border-box}
+.tile{border-radius:20px;position:relative;overflow:hidden}
+.lt{background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(244,244,242,.76) 100%);-webkit-backdrop-filter:blur(28px) saturate(1.35);backdrop-filter:blur(28px) saturate(1.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 1px 0 rgba(255,255,255,.95),0 10px 24px -18px rgba(0,0,0,.45);color:#111}
+.scr{background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),#0E0E0E;color:#EDEDED;box-shadow:inset 0 0 0 1.5px #2C2C2A}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:10.5px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:#5A5A55;font-weight:400}
+.scr .mono,.mono.d{color:#A6A6A1}
+.big{font-weight:200;letter-spacing:-.04em;line-height:.9}
+.grain{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:overlay;opacity:.65}
+.led{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.pad{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:linear-gradient(180deg,#D3D3D0 0%,#F7F7F5 100%);box-shadow:inset 0 2px 4px rgba(0,0,0,.16),inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 #FFFFFF,0 -1px 1px rgba(0,0,0,.07)}
+.nav{width:92px;height:92px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;position:relative;background:rgba(244,244,242,.5);-webkit-backdrop-filter:blur(28px) saturate(1.35);backdrop-filter:blur(28px) saturate(1.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);color:#111}
+.nav:hover{background:rgba(255,255,255,.75)}
+.nav svg{width:20px;height:20px;fill:none;stroke:#111;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav .l{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase}
+.key{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 20px 0 10px;border-radius:12px;background:#E2E2DF;border:0;box-shadow:inset 0 1px 0 #FFFFFF,0 1px 2px rgba(0,0,0,.18);font:500 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#111;cursor:pointer;white-space:nowrap}
+.key:active{background:#D4D4D1}
+.keys{display:grid;gap:1.5px;background:#111;border:1.5px solid #111;border-radius:16px;overflow:hidden}
+.kc{background:#E2E2DF;display:flex;align-items:center;justify-content:center;border:0;padding:0;cursor:pointer}
+.kc:hover{background:#ECECE9}
+.kc:active{background:#D4D4D1}
+.key:hover{background:#ECECE9}
+.seg{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;height:32px;padding:0 11px;border-radius:9px;cursor:pointer}
+.tag{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#5A5A55;border:1px solid #9C9C97;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.knob{border-radius:50%;background:linear-gradient(180deg,#CACAC8 0%,#ABABA9 100%);position:relative;flex:none;box-shadow:0 0 0 1px #9E9E9C,0 12px 16px -9px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.55)}
+.knob::before{content:"";position:absolute;inset:14%;border-radius:50%;background:linear-gradient(180deg,#B2B2B0 0%,#C4C4C2 100%);box-shadow:inset 0 1px 2px rgba(0,0,0,.2),0 1px 0 rgba(255,255,255,.5)}
+.knob i{position:absolute;left:50%;top:0;width:3px;height:50%;margin-left:-1.5px;transform-origin:50% 100%;background:linear-gradient(to bottom,transparent 7%,#FFFFFF 7%,#FFFFFF 44%,transparent 44%)}
+.knob{background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 40%),linear-gradient(145deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.2) 55%,rgba(255,255,255,.36) 100%);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 2px 1px -1px #FFFFFF,0 0 0 1px rgba(17,17,17,.14),8px 14px 18px -8px rgba(0,0,0,.5)}
+.knob::before{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.12));box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 2px 6px rgba(0,0,0,.12)}
+.knob{background:radial-gradient(circle at 34% 28%,#FFFFFF 0%,#EFEFEC 60%,#DEDEDB 100%);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:10px 16px 26px -10px rgba(0,0,0,.3),-4px -6px 12px rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.7)}
+.knob::before{content:none}
+.knob i{width:0;margin-left:0;background:none}
+.knob i::after{content:"";position:absolute;left:-4px;top:20%;width:8px;height:8px;border-radius:50%;background:#6A6A67;box-shadow:0 1px 0 #FFFFFF}
+.dial{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;position:relative;box-shadow:inset 0 2px 5px rgba(0,0,0,.25)}
+.dial .grain{border-radius:50%}
+.inp{width:48px;height:36px;border:1px solid #CFCFCC;border-radius:9px;background:#FFFFFF;text-align:center;font:400 16px 'Inter Tight',system-ui,sans-serif;color:#111;outline:none;padding:0}
+.inp:focus{border-color:#111}
+.inp::placeholder{color:#74746E}
+.chk{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border:0}
+.loop{position:absolute;left:0;bottom:0;height:3px;background:#FF3B1F;animation:sweep 2.4s linear infinite}
+@keyframes sweep{from{width:0}to{width:100%}}
+@keyframes wave{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+@keyframes blink{50%{opacity:.25}}
+.row{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:10px;width:100%;border:0;background:transparent;font:400 15px 'Inter Tight',system-ui,sans-serif;color:#111;cursor:pointer;text-align:left}
+.row:hover{background:#E9E9E7}
+.ghost{border:0;background:transparent;padding:0;margin:0;text-align:left;font:inherit;color:inherit;cursor:pointer;display:block}
+.ta{border:0;outline:none;background:transparent;resize:none;width:100%;font:400 18px/1.7 'Inter Tight',system-ui,sans-serif;color:#111;padding:0}
+@keyframes pgIn{from{opacity:0;transform:translateY(16px) scale(.985)}}
+@keyframes pgSlide{from{transform:translateX(28px)}}
+@keyframes railIn{from{opacity:0;transform:translateX(-12px)}}
+@keyframes barIn{from{transform:scaleY(0)}}
+@keyframes ptrIn{from{transform:rotate(-135deg)}}
+.app main{animation:pgSlide .5s cubic-bezier(.2,.8,.2,1) backwards}
+.app .tile{animation:pgIn .55s cubic-bezier(.2,.8,.2,1) backwards}
+.app .tile:nth-child(2){animation-delay:.04s}
+.app .tile:nth-child(3){animation-delay:.08s}
+.app .tile:nth-child(4){animation-delay:.12s}
+.app .tile:nth-child(5){animation-delay:.16s}
+.app .tile:nth-child(6){animation-delay:.2s}
+.app .tile:nth-child(7){animation-delay:.24s}
+.app .tile:nth-child(8){animation-delay:.28s}
+.app .tile:nth-child(n+9){animation-delay:.32s}
+.app .nav{animation:railIn .45s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .25s cubic-bezier(.3,1.5,.5,1),background .2s}
+.app .nav:nth-child(2){animation-delay:.04s}
+.app .nav:nth-child(3){animation-delay:.08s}
+.app .nav:nth-child(4){animation-delay:.12s}
+.app .nav:hover{transform:translateY(-2px)}
+.app .bar{transform-origin:50% 50%;animation:barIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+.app .knob i{animation:ptrIn 1.1s cubic-bezier(.3,1.35,.5,1) .35s backwards}
+.app .key,.app .pad,.app .seg,.app .chk,.app .kc{transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .2s,border-color .2s}
+.app .key:active,.app .seg:active{transform:scale(.96)}
+.app .chk:active,.app .kc:active .pad,.app button.pad:active{transform:scale(.88)}
+.app main article.tile{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.app main article.tile:hover{transform:translateY(-3px)}
+.app .ghost{transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.app .ghost:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.app *,.app main{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="app" style="width:1440px;height:1700px;background:#0A0A0A;padding:12px;display:flex;gap:8px;position:relative;overflow:hidden;z-index:0"><div aria-hidden="true" data-backdrop style="position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;background:radial-gradient(70% 35% at 0% 25%,#E5391A33 0%,transparent 70%),radial-gradient(70% 40% at 100% 60%,#F58A3C33 0%,transparent 70%),radial-gradient(70% 30% at 25% 100%,#F3B98A33 0%,transparent 70%),linear-gradient(180deg,#F1F1EF 0%,#D9D9D6 100%)"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter></svg>
+<nav aria-label="Onderdelen" style="width:92px;flex:none;display:flex;flex-direction:column;gap:8px"><a class="nav" href="Main.dc.html" aria-label="Home" style=""><span class="pad" style="width:44px;height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5h18M6.2 17.5a5.8 5.8 0 0 1 11.6 0M12 5.5v2.6M4.9 9.4l1.8 1.8M19.1 9.4l-1.8 1.8"/></svg></span><span class="l">Home</span></a><a class="nav" href="Gym.dc.html" aria-label="Gym" aria-current="page" style="background:#FAFAF8"><span style="position:absolute;left:26px;right:26px;top:0;height:7px;border-radius:0 0 5px 5px;background:#4CC33A"></span><span class="pad" style="width:44px;height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="14" r="3.6"/><circle cx="16.5" cy="14" r="3.6"/><path d="M7.5 10.4V3.5M16.5 10.4V3.5"/></svg></span><span class="l">Gym</span></a><a class="nav" href="Writing.dc.html" aria-label="Schrijven" style=""><span class="pad" style="width:44px;height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.2L16.6 4.2a1.8 1.8 0 0 1 2.6 0l.6.6a1.8 1.8 0 0 1 0 2.6L8.2 19z"/><path d="M14.5 6.4l3.1 3.1"/></svg></span><span class="l">Schrijven</span></a><a class="nav" href="AINSP.dc.html" aria-label="AINSP" style=""><span class="pad" style="width:44px;height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="10" rx="2"/><rect x="13" y="3.5" width="7.5" height="6" rx="2"/><rect x="13" y="11.5" width="7.5" height="9" rx="2"/><rect x="3.5" y="15.5" width="7.5" height="5" rx="2"/></svg></span><span class="l">AINSP</span></a><div class="tile lt" style="flex:1;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px"><div aria-hidden="true" style="flex:1;min-height:0;width:100%;animation:{{spkAnim}};background-image:radial-gradient(#2A2A29 1.3px,transparent 1.7px);background-size:9px 9px"></div><span class="mono" style="font-size:8.5px;color:#111">Spotify</span><div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center"><span style="font-size:11px;font-weight:500;line-height:1.2;color:#111">Ochtendzone (demo)</span><sc-if value="{{spkOn}}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:7.5px;letter-spacing:.1em">Speelt nu</span></sc-if><sc-if value="{{spkOff}}" hint-placeholder-val="{{ true }}"><span class="mono" style="font-size:7.5px;letter-spacing:.1em">Pauze</span></sc-if></div><button class="pad" aria-label="{{spkLabel}}" aria-pressed="{{spkOn}}" onClick="{{spkToggle}}" style="width:44px;height:44px;border:0;cursor:pointer;padding:0"><sc-if value="{{spkOn}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="#6A6A65" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></sc-if><sc-if value="{{spkOff}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="#6A6A65" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></sc-if></button></div><div class="tile scr" role="img" aria-label="Level 7, 83 procent naar level 8" style="height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span class="mono" style="font-size:8.5px">LVL</span><span class="big" style="font-size:38px">7</span></div></nav>
+<main style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+  <div style="display:flex;gap:8px;height:300px;flex:none">
+    <section class="tile scr" style="flex:1;min-width:0;padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2C2C2A;padding-bottom:14px">
+        <div style="display:flex;align-items:center;gap:22px">
+          <span class="mono" style="color:#EDEDED">Gym · week 50</span>
+          <span class="mono" style="display:inline-flex;align-items:center;gap:8px"><span class="led" style="background:#FF3B1F;box-shadow:0 0 8px #FF3B1FAA;animation:blink 1.6s ease-in-out infinite"></span>Sessie loopt</span>
+        </div>
+        <span class="mono">{{ov.datum}}</span>
+      </div>
+      <div role="group" aria-label="Dagen van deze week">
+        <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px">
+          <sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button aria-pressed="{{d.on}}" aria-label="{{d.label}}" onClick="{{d.pick}}" style="height:84px;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;cursor:pointer;font:inherit;{{d.style}}"><span style="display:flex;width:100%;justify-content:space-between;align-items:center"><span class="mono" style="color:{{d.ink2}}">{{d.dag}}</span><span class="led" style="{{d.led}}"></span></span><span style="display:flex;width:100%;justify-content:space-between;align-items:baseline"><span class="big" style="font-size:34px">{{d.num}}</span><span class="mono" style="font-size:9px;color:{{d.ink2}}">{{d.kort}}</span></span></button></sc-for>
+        </div>
+        
+      </div>
+      <div style="position:relative;display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid #2C2C2A;padding-top:14px"><div role="img" aria-label="XP naar level 8, nog {{xpLeft}} xp" style="position:absolute;left:0;right:0;top:-3px;height:5px;border-radius:3px;background:#2C2C2A;overflow:hidden"><span style="position:absolute;left:0;top:0;bottom:0;width:82.67%;background:#EDEDED"></span><span style="position:absolute;left:82.67%;top:0;bottom:0;width:{{xpBarW}}%;background:linear-gradient(90deg,#E5391A,#F58A3C)"></span></div>
+        <div style="display:flex;align-items:baseline;gap:8px"><span class="big" style="font-size:96px">{{ov.big}}</span><span style="font-size:20px;color:#A6A6A1">{{ov.unit}}</span></div>
+        <div style="display:flex;padding-bottom:2px">
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:300px;border-left:1px solid #2C2C2A;padding:0 0 0 28px"><span class="mono">{{ov.sub}}</span><span style="font-size:28px;font-weight:300;letter-spacing:-.025em">{{ov.naam}}</span></div>
+          
+          
+        </div>
+      </div>
+    </section>
+    <section class="tile" style="width:320px;flex:none;background:radial-gradient(70% 90% at 0% 55%,#E5391A 0%,#F58A3C 30%,#F3B98A 50%,transparent 78%),linear-gradient(180deg,#FFFFFF 0%,#ECECE9 100%)">
+      <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+      <span class="mono" style="position:absolute;left:22px;top:20px;color:#111">Sessie af</span>
+      <span style="position:absolute;right:22px;top:20px;display:flex;gap:6px" aria-hidden="true"><span style="width:10px;height:10px;border-radius:50%;background:#E5391A;box-shadow:0 0 0 1px #11111155"></span><span style="width:10px;height:10px;border-radius:50%;background:#F58A3C;box-shadow:0 0 0 1px #11111155"></span><span style="width:10px;height:10px;border-radius:50%;background:#F3B98A;box-shadow:0 0 0 1px #11111155"></span></span>
+      <div class="knob" role="img" aria-label="Voortgang van de sessie" style="position:absolute;left:92px;top:76px;width:136px;height:136px"><i style="transform:rotate({{knobDeg}}deg)"></i></div>
+      <span class="mono" style="position:absolute;left:74px;bottom:22px;color:#111">0</span>
+      <span class="mono" style="position:absolute;right:66px;bottom:22px;color:#111">100</span>
+    </section>
+  </div>
+
+  <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+    <div style="display:flex;align-items:center;gap:16px;height:32px;padding:0 14px;flex:none;background:#0E0E0E;border-radius:10px">
+      <span class="mono d" style="color:#EDEDED">{{g.label}}</span>
+      <span style="flex:1;height:1px;background:#2C2C2A"></span>
+      <span class="mono d">{{g.sub}}</span>
+    </div>
+    <sc-for list="{{g.items}}" as="ex" hint-placeholder-count="3">
+      <div class="tile lt" style="flex:none;display:grid;grid-template-columns:128px minmax(0,1fr) 130px 420px;gap:26px;align-items:center;padding:14px 20px 14px 14px">
+        <div class="scr" style="position:relative;width:128px;height:96px;border-radius:12px;overflow:hidden">
+          <span class="mono" style="position:absolute;left:10px;top:8px;font-size:9px">GIF · lus</span>
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#EDEDED" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:48px;top:34px"><circle cx="7.5" cy="14" r="3.6"/><circle cx="16.5" cy="14" r="3.6"/><path d="M7.5 10.4V3.5M16.5 10.4V3.5"/></svg>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <h3 style="margin:0;font-size:22px;font-weight:500;letter-spacing:-.015em">{{ex.naam}}</h3>
+            <span class="tag">Niveau {{ex.niveau}}</span>
+            <sc-if value="{{ex.klaar}}" hint-placeholder-val="{{ false }}"><span class="mono" style="color:#111;display:inline-flex;align-items:center;gap:6px"><span class="led" style="background:#3DDC5A;box-shadow:0 0 6px #3DDC5A"></span>Klaar</span></sc-if>
+          </div>
+          <p style="margin:6px 0 0;font-size:14px;line-height:1.45;color:#5A5A55;max-width:420px;text-wrap:pretty">{{ex.uitleg}}</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span class="mono">Doel</span>
+          <span class="big" style="font-size:40px;line-height:1.1">{{ex.doel}}</span>
+          <span style="font-size:13px;color:#5A5A55">{{ex.unit}}</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px 14px">
+          <sc-for list="{{ex.sets}}" as="s" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <span class="mono" style="font-size:9px">Set {{s.n}}</span>
+              <div style="display:flex;gap:6px;align-items:center">
+                <input class="inp" inputmode="numeric" aria-label="Set {{s.n}} {{ex.naam}}: wat je deed" placeholder="{{ex.ph}}" value="{{s.val}}" onChange="{{s.change}}">
+                <button class="chk pad" aria-pressed="{{s.done}}" aria-label="Set {{s.n}} {{ex.naam}} afvinken" onClick="{{s.toggle}}"><span class="led" style="{{s.led}}"></span></button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </sc-for>
+
+  <div class="tile lt" style="flex:1;min-height:84px;display:flex;align-items:center;gap:12px;padding:0 20px">
+    <a class="key" href="Main.dc.html"><span class="pad" style="width:36px;height:36px"><span style="width:10px;height:10px;border-radius:2px;background:#8A8A85"></span></span>Sessie afronden · +120 xp</a>
+    <a class="key" href="Main.dc.html"><span class="pad" style="width:36px;height:36px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#6A6A65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg></span>Bewaar als concept</a>
+    <span style="flex:1;height:36px;margin-left:16px;background-image:radial-gradient(#2A2A29 1.3px,transparent 1.7px);background-size:9px 9px" aria-hidden="true"></span>
+  </div>
+</main>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+const EX = [
+  { id: 'pols', blok: 0, naam: 'Polsmobiliteit', uitleg: 'Cirkels en buigingen met gestrekte armen op de grond. Langzaam en zonder pijn.', niveau: '1 / 5', sets: 2, doel: '2 × 10', unit: 'reps per kant', ph: '10', t: 10, init: ['10', '10'] },
+  { id: 'scap', blok: 0, naam: 'Scapula-pull-ups', uitleg: 'Hang aan de rek en trek alleen je schouderbladen omlaag. De armen blijven gestrekt.', niveau: '2 / 5', sets: 2, doel: '2 × 10', unit: 'reps', ph: '10', t: 10, init: ['10', '10'] },
+  { id: 'band', blok: 0, naam: 'Band pull-aparts', uitleg: 'Band op borsthoogte uit elkaar trekken, schouderbladen naar elkaar. Rustig terug.', niveau: '1 / 5', sets: 2, doel: '2 × 15', unit: 'reps', ph: '15', t: 15, init: ['15', '15'] },
+  { id: 'row', blok: 1, naam: 'Ring-rijen', uitleg: 'Lichaam recht als een plank, ringen naar je ribben trekken. Hoe horizontaler, hoe zwaarder.', niveau: '3 / 5', sets: 4, doel: '4 × 8', unit: 'reps', ph: '8', t: 8, init: ['8', '8', '7', '8'] },
+  { id: 'push', blok: 1, naam: 'Incline ring push-ups', uitleg: 'Ringen op heuphoogte, romp strak. Draai de handen bovenaan licht naar buiten.', niveau: '2 / 5', sets: 4, doel: '4 × 10', unit: 'reps', ph: '10', t: 10, init: [] },
+  { id: 'neg', blok: 1, naam: 'Pull-up negatieven', uitleg: 'Spring naar boven en zak in vijf tellen tot gestrekte armen.', niveau: '3 / 5', sets: 4, doel: '4 × 4', unit: 'reps · 5 s zakken', ph: '4', t: 4, init: [] },
+  { id: 'dip', blok: 1, naam: 'Dips op de bar', uitleg: 'Steun op gestrekte armen, zak gecontroleerd tot 90° in de ellebogen.', niveau: '2 / 5', sets: 3, doel: '3 × 6', unit: 'reps', ph: '6', t: 6, init: [] },
+  { id: 'spr', blok: 2, naam: 'Acceleratie-sprints', uitleg: 'Zes keer 30 meter vanuit een lage start. Twee minuten rust tussen elke run.', niveau: '2 / 5', sets: 6, doel: '6 × 30', unit: 'meter · rust 2 min', ph: '30', t: 30, init: [] }
+];
+const BLOKKEN = [
+  { label: 'Rehab · eerst', sub: '10 min · schouders en polsen' },
+  { label: 'Kracht', sub: 'ringen en bar · trekken en duwen' },
+  { label: 'Sprint', sub: 'afsluiter · volledig rusten' }
+];
+const WEEK = [
+  { dag: 'Ma', num: 7, kort: 'Sessie A', naam: 'Sessie A', sets: 27, st: 'klaar' },
+  { dag: 'Di', num: 8, kort: 'Rust', st: 'rust' },
+  { dag: 'Wo', num: 9, kort: 'Sessie B', naam: 'Sessie B', sets: 24, st: 'klaar' },
+  { dag: 'Do', num: 10, kort: 'Rust', st: 'rust' },
+  { dag: 'Vr', num: 11, kort: 'Sprint', naam: 'Sprintdag', sets: 12, st: 'klaar' },
+  { dag: 'Za', num: 12, kort: 'Rust', st: 'rust' },
+  { dag: 'Zo', num: 13, kort: 'Sessie A', st: 'nu' }
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const done = {}, vals = {};
+    EX.forEach(e => e.init.forEach((v, i) => { done[e.id + '-' + i] = true; vals[e.id + '-' + i] = v; }));
+    this.state = { done, vals, day: 6 };
+  }
+  renderVals() {
+    const { done, vals } = this.state;
+    let totalSets = 0, doneSets = 0, doneEx = 0;
+    const setBars = [];
+    const exs = EX.map(e => {
+      let n = 0;
+      const sets = [];
+      for (let i = 0; i < e.sets; i++) {
+        const key = e.id + '-' + i;
+        const dn = !!done[key];
+        if (dn) n++;
+        const v = parseFloat(vals[key]);
+        const ratio = dn ? Math.max(0.3, Math.min(1, (isNaN(v) ? e.t : v) / e.t)) : 0;
+        setBars.push({ blok: e.blok, dn, h: dn ? Math.round(16 + ratio * 48) : 6, c: dn ? '#EDEDED' : '#5E5E59' });
+        sets.push({
+          n: i + 1, done: dn, val: vals[key] || '',
+          led: dn ? 'background:#FF3B1F;box-shadow:0 0 8px #FF3B1FAA;width:12px;height:12px' : 'background:#B4B4AF;width:12px;height:12px',
+          toggle: () => this.setState(s => ({ done: Object.assign({}, s.done, { [key]: !s.done[key] }) })),
+          change: (ev) => { const val = ev.target.value; this.setState(s => ({ vals: Object.assign({}, s.vals, { [key]: val }) })); }
+        });
+      }
+      totalSets += e.sets; doneSets += n;
+      const klaar = n === e.sets;
+      if (klaar) doneEx++;
+      return { blok: e.blok, naam: e.naam, uitleg: e.uitleg, niveau: e.niveau, doel: e.doel, unit: e.unit, ph: e.ph, sets, klaar };
+    });
+    const pct = Math.round(doneSets / totalSets * 100);
+    const segs = ['Rehab', 'Kracht', 'Sprint'].map((naam, i) => { const bars = setBars.filter(b => b.blok === i); const dn = bars.filter(b => b.dn).length; const ok = dn === bars.length; return { naam, bars, n: bars.length, done: dn, tag: ok ? 'Gehaald' : dn + ' / ' + bars.length, ink: ok ? '#EDEDED' : '#A6A6A1', led: ok ? 'background:#3DDC5A;box-shadow:0 0 8px #3DDC5AAA' : dn ? 'background:#FF3B1F;box-shadow:0 0 8px #FF3B1FAA;animation:blink 1.2s ease-in-out infinite' : 'background:#5E5E59' }; });
+    const xpNow = Math.round(120 * doneSets / totalSets);
+    const groups = BLOKKEN.map((b, i) => ({ label: b.label, sub: b.sub, items: exs.filter(x => x.blok === i) }));
+    const selDay = this.state.day;
+    const days = WEEK.map((w, i) => {
+      const on = i === selDay;
+      return {
+        dag: w.dag, num: w.num, kort: w.kort, on, label: w.dag + ' ' + w.num + ' dec, ' + w.kort,
+        style: on ? 'background:#EDEDED;color:#111;border:1px solid #EDEDED' : 'background:transparent;color:#EDEDED;border:1px solid #2C2C2A',
+        ink2: on ? '#3A3A36' : '#A6A6A1',
+        led: w.st === 'klaar' ? 'background:#3DDC5A;box-shadow:0 0 6px #3DDC5A' : w.st === 'nu' ? 'background:#FF3B1F;box-shadow:0 0 8px #FF3B1FAA;animation:blink 1.6s ease-in-out infinite' : 'background:#8C8C87',
+        pick: () => this.setState({ day: i })
+      };
+    });
+    const wd = WEEK[selDay];
+    const ov = wd.st === 'nu'
+      ? { big: pct, unit: '% af', naam: 'Sessie A · vandaag', sub: doneSets + ' van ' + totalSets + ' sets', p: pct }
+      : wd.st === 'klaar'
+        ? { big: 100, unit: '% af', naam: wd.naam, sub: wd.sets + ' van ' + wd.sets + ' sets', p: 100 }
+        : { big: 'Rust', unit: '', naam: 'Rustdag', sub: 'Geen sessie', p: 0 };
+    ov.datum = wd.dag + ' ' + wd.num + ' dec';
+    return { spkOn: !!this.state.spk, spkOff: !this.state.spk, spkLabel: this.state.spk ? 'Pauzeer muziek' : 'Speel muziek', spkAnim: this.state.spk ? 'blink 1.2s ease-in-out infinite' : 'none', spkToggle: () => this.setState(s => ({ spk: !s.spk })), xpNow, xpLeft: 520 - xpNow, xpBarW: (xpNow / 30).toFixed(2), segs, groups, pct, doneSets, totalSets, doneEx, setBars, days, ov, knobDeg: Math.round(-135 + 2.7 * ov.p) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "v": 3,
+  "attachments": {},
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T23:06:39.380Z"
+  },
+  "title": "Persoonlijke app — ontwerpfundament en vier schermen",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "Home",
+      "is_interactive": true
+    },
+    "Foundation.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1880,
+      "title": "Fundament"
+    },
+    "Gym.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1700,
+      "title": "Gym — Sessie A",
+      "is_interactive": true
+    },
+    "Writing.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "Schrijven",
+      "is_interactive": true
+    },
+    "AINSP.dc.html": {
+      "x": 3040,
+      "y": 1820,
+      "w": 1440,
+      "h": 960,
+      "title": "AINSP — Bord",
+      "is_interactive": true
+    },
+    "Knob-versies.dc.html": {
+      "x": 0,
+      "y": 2000,
+      "w": 1440,
+      "h": 1104,
+      "title": "Draaiknop — 5 versies"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Foundation.dc.html",
+    "Gym.dc.html",
+    "Writing.dc.html",
+    "AINSP.dc.html",
+    "Knob-versies.dc.html"
+  ],
+  "notes": {},
+  "designSystems": []
+}
