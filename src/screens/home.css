@@ -1,0 +1,32 @@
+.home { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 520px minmax(0, 1fr); gap: 8px; }
+.home-day { grid-column: span 8; padding: 26px 30px; display: flex; flex-direction: column; justify-content: space-between; }
+.home-day__head { display: flex; align-items: center; justify-content: space-between; }
+.home-day__date { display: flex; align-items: center; gap: 22px; }
+.home-day__wave { display: flex; flex-direction: column; gap: 10px; }
+.home-day__bars { position: relative; height: 170px; }
+.home-day__bars .bars { position: absolute; inset: 0; }
+.home-day__hours { display: flex; justify-content: space-between; }
+.home-day__blocks { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 6px; }
+.home-day__foot { display: flex; align-items: flex-end; justify-content: space-between; }
+.home-day__now { display: flex; flex-direction: column; gap: 10px; }
+.home-day__stats { display: flex; gap: 52px; padding-bottom: 6px; }
+
+.home-side { grid-column: span 4; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.home-xp { flex: 1; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+.home-xp__row { display: flex; align-items: center; gap: 24px; }
+.home-xp__text { display: flex; flex-direction: column; gap: 6px; }
+.home-xp__streak { display: flex; flex-direction: column; gap: 10px; }
+.home-xp__leds { display: flex; gap: 9px; }
+.streak { width: 18px; height: 18px; border-radius: 50%; background: var(--color-streak-off); box-shadow: inset 1px 1px 2px rgba(0,0,0,.2); }
+.streak--on { background: var(--color-streak-on); box-shadow: 0 0 10px #FF5A1F99; }
+.home-light { height: 204px; flex: none; }
+.home-light__head { position: absolute; left: 22px; top: 20px; right: 22px; display: flex; justify-content: space-between; align-items: center; }
+.home-light__times { position: absolute; left: 22px; bottom: 20px; display: flex; gap: 6px; }
+
+.home-card { grid-column: span 4; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.home-card__head { display: flex; justify-content: space-between; align-items: center; }
+.home-card__chip { height: 104px; flex: none; }
+.home-card__text { display: flex; flex-direction: column; gap: 4px; }
+.home-card__title { font-size: 24px; font-weight: 500; letter-spacing: var(--title-tracking); }
+.home-card__summary { font-size: 14px; color: var(--color-text-muted); line-height: 1.4; }
+.home-card__foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; }
