@@ -1,0 +1,46 @@
+/* The design is one 1700px tall artboard; in the window this column scrolls and the rail stays put. */
+.gym { height: 100%; overflow-y: auto; overscroll-behavior: contain; border-radius: var(--radius-tile); display: flex; flex-direction: column; gap: 8px; scrollbar-width: none; }
+.gym::-webkit-scrollbar { display: none; }
+.gym-top { display: flex; gap: 8px; height: 300px; flex: none; }
+.gym-screen { flex: 1; min-width: 0; padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+.gym-screen__head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-screen-line); padding-bottom: 14px; }
+.gym-screen__title { display: flex; align-items: center; gap: 22px; }
+.gym-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.gym-day { height: 84px; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; cursor: pointer; font: inherit; background: transparent; color: var(--color-text-on-screen); border: 1px solid var(--color-screen-line); }
+.gym-day[aria-pressed="true"] { background: #EDEDED; color: var(--color-ink); border-color: #EDEDED; }
+.gym-day[aria-pressed="true"] .mono { color: #3A3A36; }
+.gym-day__row { display: flex; width: 100%; justify-content: space-between; align-items: center; }
+.gym-day__row--base { align-items: baseline; }
+.gym-day .big { font-size: 34px; }
+.gym-day__short { font-size: 9px; white-space: nowrap; }
+.gym-screen__foot { position: relative; display: flex; align-items: flex-end; justify-content: space-between; border-top: 1px solid var(--color-screen-line); padding-top: 14px; }
+.gym-xp { position: absolute; left: 0; right: 0; top: -3px; height: 5px; border-radius: 3px; background: var(--color-screen-line); overflow: hidden; display: flex; }
+.gym-xp span { height: 100%; flex: none; }
+.gym-screen__session { display: flex; flex-direction: column; gap: 8px; min-width: 300px; border-left: 1px solid var(--color-screen-line); padding: 0 0 0 28px; margin-bottom: 2px; }
+.gym-screen__name { font-size: 28px; font-weight: 300; letter-spacing: -.025em; }
+.gym-dial { width: 320px; flex: none; }
+.gym-dial__label { position: absolute; left: 22px; top: 20px; }
+
+.gym-group { display: contents; }
+.gym-group__bar { display: flex; align-items: center; gap: 16px; height: 32px; padding: 0 14px; flex: none; background: var(--color-screen); border-radius: 10px; }
+.gym-group__line { flex: 1; height: 1px; background: var(--color-screen-line); }
+.gym-ex { flex: none; display: grid; grid-template-columns: 128px minmax(0, 1fr) 130px 420px; gap: 26px; align-items: center; padding: 14px 20px 14px 14px; }
+.gym-ex__gif { position: relative; width: 128px; height: 96px; border-radius: 12px; overflow: hidden; }
+.gym-ex__gif .mono { position: absolute; left: 10px; top: 8px; font-size: 9px; }
+.gym-ex__gif svg { position: absolute; left: 48px; top: 34px; }
+.gym-ex__head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.gym-ex__name { font-size: var(--title-size); font-weight: var(--title-weight); letter-spacing: var(--title-tracking); }
+.gym-ex__text { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--color-text-muted); max-width: 420px; text-wrap: pretty; }
+.gym-ex__goal { display: flex; flex-direction: column; gap: 2px; }
+.gym-ex__goal .big { font-size: 40px; line-height: 1.1; }
+.gym-ex__unit { font-size: 13px; color: var(--color-text-muted); }
+.gym-ex__sets { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.gym-set { display: flex; flex-direction: column; gap: 4px; }
+.gym-set .mono { font-size: 9px; }
+.gym-set__row { display: flex; gap: 6px; align-items: center; }
+.gym-set__led { width: 12px; height: 12px; border-radius: 50%; background: #B4B4AF; }
+.gym-set__led--on { background: var(--color-signal); box-shadow: 0 0 8px #FF3B1FAA; }
+.gym-foot { flex: 1 0 84px; display: flex; align-items: center; gap: 12px; padding: 0 20px; }
+.gym-foot__speaker { flex: 1; height: 36px; margin-left: 16px; }
+.gym-ex__gif img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gym-rest { flex: none; padding: 22px; }

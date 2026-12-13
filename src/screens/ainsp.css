@@ -1,0 +1,47 @@
+.ainsp { height: 100%; display: flex; gap: 8px; }
+.board { flex: 1; min-width: 0; background: radial-gradient(90% 70% at 0% 0%, #FFFFFF 0%, #FFFFFF00 60%), radial-gradient(70% 60% at 0% 100%, #6B4BFF40 0%, #6B4BFF00 70%), linear-gradient(180deg, #F4F4F2 0%, #DCDCD9 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.6), inset 0 1px 0 #FFFFFF; }
+/* The canvas keeps its drawn size; a smaller window scrolls over it. */
+.board__scroll { position: absolute; inset: 0; overflow: auto; }
+.board__canvas { position: relative; width: 100%; height: 100%; min-width: 1008px; min-height: 800px; }
+.board__head { position: absolute; left: 40px; top: 30px; display: flex; flex-direction: column; gap: 8px; }
+.board__label { display: flex; align-items: center; gap: 14px; }
+.board__title { font-size: 60px; line-height: 1.05; }
+.board__post { position: absolute; right: 32px; top: 32px; display: flex; align-items: center; gap: 12px; }
+.board__flow { position: absolute; right: 32px; top: 72px; display: flex; align-items: center; gap: 8px; }
+.board__step { display: flex; align-items: center; gap: 8px; }
+.board__dash { width: 14px; height: 1px; background: var(--color-ink); }
+.board__format { position: absolute; left: 400px; bottom: 28px; }
+
+.block { position: absolute; transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+.block.ghost:hover { transform: translateY(-3px); }
+.block--on { outline: 2px solid var(--color-signal); outline-offset: 6px; border-radius: 18px; }
+.app .block:focus-visible { outline-offset: 6px; border-radius: 18px; }
+.slot { width: 100%; height: 100%; border-radius: 16px; background: linear-gradient(180deg, #FFFFFF 0%, #F1F1EE 100%); color: #3A3A36; border: 1px solid var(--color-hairline); box-shadow: inset 0 1px 0 #FFFFFF, 0 18px 28px -18px rgba(0,0,0,.4); display: flex; align-items: flex-end; padding: 14px; font: 400 10.5px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; object-fit: cover; }
+img.slot { padding: 0; }
+.board__slogan { display: block; font-size: 60px; white-space: nowrap; line-height: 1; }
+.board__subtitle { display: block; margin-top: 12px; }
+.board__quote { display: block; font-size: 20px; line-height: 1.45; text-wrap: pretty; }
+.board__palettelabel { display: block; margin-bottom: 10px; white-space: nowrap; }
+.board__palette { display: flex; gap: 10px; }
+.board__palette span { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--color-hairline); }
+.block--track { border-radius: 16px; padding: 16px; display: flex; gap: 14px; align-items: center; }
+.track__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.track__title { font-size: 15px; font-weight: 500; color: var(--color-text-on-screen); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+.track__bars { display: flex; align-items: center; gap: 3px; height: 32px; }
+.track__bars span { flex: 1; border-radius: 2px; }
+.track__foot { display: flex; justify-content: space-between; }
+.track__foot .mono { font-size: 9px; }
+
+.ainsp__side { width: 300px; flex: none; display: flex; flex-direction: column; gap: 8px; }
+.inspect { flex: 1; min-height: 0; padding: 24px; display: flex; flex-direction: column; gap: 22px; }
+.inspect__head { display: flex; flex-direction: column; gap: 8px; }
+.inspect__name { font-size: 30px; font-weight: 300; letter-spacing: -.025em; }
+.inspect__grid { display: grid; grid-template-columns: 84px 1fr; gap: 12px 8px; font-size: 14px; border-top: 1px solid var(--color-hairline); padding-top: 18px; }
+.progress { height: 230px; flex: none; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.progress__cells { display: flex; gap: 7px; }
+.progress__cells span { flex: 1; height: 26px; border-radius: 4px; background: #3A3A37; }
+.progress__cells .on { background: #EDEDED; }
+.post { height: 212px; flex: none; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.post__text { display: flex; flex-direction: column; gap: 4px; }
+.post__date { font-size: 18px; font-weight: 500; }
+.post__keys { display: flex; flex-direction: column; gap: 8px; }

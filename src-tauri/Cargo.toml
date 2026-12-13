@@ -1,0 +1,23 @@
+[package]
+name = "gymwriteainsp"
+version = "0.1.0"
+description = "Personal Mac app for gym, writing and moodboards"
+edition = "2024"
+
+[lib]
+name = "gymwriteainsp_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-sql = { version = "2", features = ["sqlite"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
