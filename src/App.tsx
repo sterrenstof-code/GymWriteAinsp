@@ -52,6 +52,8 @@ export function App() {
                   onToggle={actions.tickSet}
                   onFinish={() => { void actions.setSessionFinished(true); goHome(); }}
                   onKeepDraft={() => { void actions.setSessionFinished(false); goHome(); }}
+                  onPlan={(date, workoutId) => void actions.planGymDay(date, workoutId)}
+                  onWeek={(offset) => void actions.showGymWeek(offset)}
                 />
               )}
               {page === "writing" && (

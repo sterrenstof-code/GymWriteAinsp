@@ -38,15 +38,23 @@ export type GymGroup = { label: string; subtitle: string; exercises: GymExercise
 export type GymDay = {
   date: Date;
   isToday: boolean;
-  /** open = a past session that was never finished; planned = from the weekly schedule. */
+  /** open = a past session that was never finished; planned = a coming day with a workout. */
   status: "done" | "now" | "open" | "planned" | "rest";
+  /** The workout this day has or will have; null on a rest day. */
+  workoutId: number | null;
+  /** Whether the user can still choose another workout for this day. */
+  editable: boolean;
   short: string;
   workoutName: string | null;
   setsDone: number;
   setsTotal: number;
 };
+export type GymWorkout = { id: number; name: string; short: string };
 export type GymView = {
+  /** Weeks from the current one: 0 is this week, 1 next week. */
+  weekOffset: number;
   week: GymDay[];
+  workouts: GymWorkout[];
   /** Today's session, or null on a rest day. */
   session: { id: number; name: string; summary: string; finished: boolean } | null;
   groups: GymGroup[];
